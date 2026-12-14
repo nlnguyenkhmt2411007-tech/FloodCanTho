@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+rasterio
+numpy
+joblib
+scikit-learn
+pandas
+python-dotenv==1.2.4
+python-multipart==0.0.34
+Pillow==13.0.0
+argon2-cffi==25.1.0
+pwdlib==0.4.2
+google-auth==2.63.5
+email-validator==2.4.0
+requests==2.34.2

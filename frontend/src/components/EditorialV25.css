@@ -1,0 +1,79 @@
+/* FloodCanTho 2.5 · Clear Natural Editorial. No global image tint. */
+:root {
+  --fc24-paper:#f7f6f2;
+  --fc24-surface:#fcfbf8;
+  --fc24-soft:#edf1eb;
+  --fc24-ink:#173a35;
+  --fc24-green:#285344;
+  --fc24-muted:#52675d;
+  --fc24-line:#dce2da;
+  --fc23-sage:#54735d;
+}
+.fce-app,.fce-app>main,.fce-workspace,.fc23-home,.fcc-page,.fce-header,.fc-auth {background:var(--fc24-paper);color:var(--fc24-ink)}
+.fce-header,.fce-mobile-nav {background:#faf9f6;border-color:var(--fc24-line)}
+.fce-header{box-shadow:0 2px 12px #173a3508}
+.fce-footer{background:#eef1eb;border-color:var(--fc24-line);color:#425b4e}
+.fce-footer span{color:#425b4e}
+.fce-float{background:#faf9f6;border-color:#d4ded4;color:#285344}
+/* Preserve the original photo colors. Put the soft fade ONLY behind the words. */
+.fc23-hero,.fcc-hero{background:var(--fc24-paper)}
+.fc23-hero{min-height:clamp(480px,calc(83vh - 32px),780px)}
+.fc23-landscape,.fcc-hero>img{filter:none;opacity:1;}
+.fc23-landscape{inset:0;width:100%;height:100%;object-position:center 50%}
+.fc23-hero-shade{background:linear-gradient(90deg,#f7f6f2fa 0%,#f7f6f2f2 29%,#f7f6f2e0 39%,#f7f6f29c 49%,#f7f6f226 62%,transparent 72%);}
+.fc23-hero-copy{width:min(58%,920px);padding-right:clamp(16px,3vw,44px)}
+.fc23-hero h1{font-size:clamp(39px,4.3vw,76px);line-height:1.14;letter-spacing:normal;max-width:100%;overflow-wrap:normal;word-break:normal}
+.fc23-hero h1 em{color:#54735d}
+.fc23-hero-copy>p:not(.fc23-kicker){color:#344c42;max-width:535px;font-size:clamp(15px,1.13vw,18px)}
+.fc23-hero .fc23-place{background:#173a359e;color:#fff;border:1px solid #ffffff30;border-radius:6px}
+.fcc-hero>img{inset:0;width:100%;object-position:center 50%}
+.fcc-hero::after{background:linear-gradient(90deg,#f7f6f2 0%,#f7f6f2f2 30%,#f7f6f2d9 43%,#f7f6f280 52%,transparent 72%)}
+.fcc-hero>div{width:min(58%,900px);padding-right:clamp(16px,3vw,40px)}
+.fcc-hero h1{font-size:clamp(32px,3.25vw,56px);line-height:1.16}
+.fc23-pillar,.fcc-card,.fc23-empty,.fcc-form,.fc23-home-film{background:var(--fc24-surface);border-color:var(--fc24-line);box-shadow:0 3px 12px #173a3509}
+.fc23-pillar::before{background:linear-gradient(90deg,#fcfbf8 0%,#fcfbf8 34%,#fcfbf8ed 48%,#fcfbf880 67%,transparent 100%)}
+.fc23-pillar img,.fcc-card img{filter:none;}
+.fc23-icon,.fc23-empty .fc23-icon{background:#edf1eb;color:#285344}
+.fc23-contribute .fce-outline,.fc-auth .fc-auth-main{background:#faf9f6;color:#173a35}
+.fce-primary,.fc-auth .fc-auth-submit{color:#fff;background:#285344;border-color:#285344}
+.fce-outline:hover:not(:disabled){background:#edf1eb}
+.fc-auth .fc-auth-field input,.fcc-form input,.fcc-form select,.fcc-form textarea{background:#fff;border-color:#d4ded4}
+/* Authentication story photo stays unchanged: this is the user's reference. */
+/* Neutral map panels. Keep every control, marker and scientific color intact. */
+.fce-workspace[data-fc-page="map"] :is(.fc23-map-advanced,.fc23-map-guide){background:var(--fc24-surface)!important;border-color:var(--fc24-line)!important;box-shadow:0 4px 18px #173a3508!important}
+.fce-workspace[data-fc-page="map"] :is(.fc23-map-advanced,.fc23-map-guide)::after{background:#e7ede355}
+.fce-workspace[data-fc-page="map"] :is(.fc23-map-advanced,.fc23-map-guide) :is(div,span)[class*="bg-blue-50"],.fce-workspace[data-fc-page="map"] :is(.fc23-map-advanced,.fc23-map-guide) :is(div,span)[class*="bg-indigo-50"],.fce-workspace[data-fc-page="map"] :is(.fc23-map-advanced,.fc23-map-guide) :is(div,span)[class*="bg-slate-50"]{background:#edf1eb;border-color:#dce2da;color:#285344}
+.fce-workspace[data-fc-page="ml"] :is(.fc23-ml-banner,header[class*="bg-gradient"],div[class*="bg-gradient"][class*="text-white"]:has(h1),section[class*="bg-gradient"][class*="text-white"]:has(h1)){background:linear-gradient(90deg,#f7f6f2 0%,#f7f6f2f5 37%,#f7f6f2e6 52%,#f7f6f280 67%,transparent 90%),url('/cantho-ninhkieu.jpg') center 49%/cover no-repeat!important;color:var(--fc24-ink)!important}
+/* Intro: natural color, neutral charcoal localized at text edges, no green wash. */
+.fce-intro{background:#1b2928;color:#faf9f6}
+.fce-intro-photo img{filter:none;opacity:1;animation:fc25-intro-camera 6s cubic-bezier(.2,.65,.2,1) both}
+.fce-intro-photo>div{background:linear-gradient(90deg,rgba(15,23,25,.72),rgba(15,23,25,.56) 26%,rgba(15,23,25,.32) 44%,rgba(15,23,25,.08) 64%,transparent 83%),linear-gradient(180deg,rgba(12,20,22,.37),transparent 22%),linear-gradient(0deg,rgba(12,20,22,.40),transparent 22%)}
+.fce-intro-copy{max-width:min(740px,64vw)}
+.fce-intro-copy h1{color:#faf9f6;text-shadow:0 2px 12px #0c141655}
+.fce-intro-copy h1 em{color:#e6e9d1}
+.fce-intro-copy>p:first-child{color:#e6e9d1}
+.fce-intro-copy>p:not(:first-child){color:#faf9f6;text-shadow:0 1px 8px #0c1416a0}
+.fce-intro-header button,.fce-intro-footer button{background:#15232480;border-color:#faf9f677;color:#faf9f6}
+.fce-intro-footer button.active,.fce-intro-copy .fce-primary{background:#faf9f6;color:#173a35;border-color:#faf9f6}
+.fce-intro-header>span,.fce-intro-footer>span,.fce-intro-footer>small{color:#faf9f6;text-shadow:0 1px 8px #0c1416a0}
+/* Avoid clipping Vietnamese diacritics; animate complete lines, not characters. */
+.fc24-intro-line{animation:fc25-line .85s .23s cubic-bezier(.2,.7,.2,1) both;clip-path:none}
+.fc24-intro-line+.fc24-intro-line{animation-delay:.42s}
+@keyframes fc25-line{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fc25-intro-camera{from{transform:scale(1.075)}to{transform:scale(1.015)}}
+@media(max-width:1050px){
+  .fc23-hero-copy,.fcc-hero>div{width:67%}
+  .fc23-hero-shade,.fcc-hero::after{background:linear-gradient(90deg,#f7f6f2 0%,#f7f6f2f2 36%,#f7f6f2dd 52%,#f7f6f244 70%,transparent 85%)}
+  .fc23-hero h1{font-size:clamp(37px,5vw,59px)}
+}
+@media(max-width:760px){
+  .fc23-hero,.fcc-hero{min-height:0}
+  .fc23-hero-copy,.fcc-hero>div{width:100%;padding:28px 22px}
+  .fc23-landscape,.fcc-hero>img{position:relative;inset:auto;width:100%;height:230px;animation:none}
+  .fc23-hero-shade,.fcc-hero::after{display:none}
+  .fc23-hero h1{font-size:clamp(36px,8vw,54px)}
+  .fcc-hero h1{font-size:clamp(31px,7vw,44px)}
+  .fce-intro-copy{max-width:100%}
+  .fce-intro-photo>div{background:linear-gradient(90deg,#0f1719bd,#0f171955),linear-gradient(0deg,#0f171988,transparent 30%)}
+}
+@media(prefers-reduced-motion:reduce){.fc23-home *,.fcc-page *,.fce-intro *,.fc-auth *{animation:none!important;transition:none!important;clip-path:none!important}}

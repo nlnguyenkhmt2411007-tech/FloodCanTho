@@ -1,0 +1,7 @@
+.fc30-avatar.fc-avatar-photo{display:inline-flex;align-items:center;justify-content:center;overflow:hidden;flex:none;position:relative;border-radius:50%;background:#dce9e0;color:#17483b;isolation:isolate}
+.fc-avatar-photo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.fc30-avatar.fc-avatar-small{width:29px;height:29px;font-size:12px;line-height:1;border:1px solid #ffffff65}
+.fc-avatar-editor{margin:22px 0;padding:18px 0;border-top:1px solid #dce3dc;border-bottom:1px solid #dce3dc;display:grid;gap:14px}
+.fc-avatar-editor-top{display:flex;align-items:center;gap:15px}.fc-avatar-editor-top .fc-avatar-photo{width:84px;height:84px;font-size:30px;box-shadow:0 0 0 4px #edf3ed}
+.fc-avatar-editor-top p{font-size:12px;line-height:1.6;margin:5px 0 0;color:#5d7065}.fc-avatar-actions{display:flex;flex-wrap:wrap;gap:8px}.fc-avatar-actions button{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.fc-avatar-editor input[hidden]{display:none!important}

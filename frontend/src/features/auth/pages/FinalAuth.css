@@ -1,0 +1,23 @@
+/* Final authentication: scope changes to auth, preserve existing form behavior. */
+.fc-auth .fc-auth-main{background:#f7f7f3;color:#143b32}
+.fc-auth .fc-auth-form-heading h2,.fc-auth .fc-auth-story h1,.fc-auth .fc-auth-brand strong{font-family:'Times New Roman',Georgia,serif;letter-spacing:normal;line-height:1.18;overflow-wrap:normal}
+.fc-auth .fc-auth-form-wrap{max-width:440px;width:100%;padding:24px 0}
+.fc-auth .fc-auth-field input{background:#fff;color:#143b32;border-color:#d4ded7;min-height:48px}
+.fc-auth .fc-auth-field input:focus{border-color:#38715a;box-shadow:0 0 0 3px #38715a18}
+.fc-auth .fc-auth-submit{background:#17483b;border-radius:999px;color:white}
+.fc-auth .fc-auth-story{position:relative;isolation:isolate;overflow:hidden}
+.fc-auth .fc-auth-story::before{filter:none!important;opacity:1;animation:fc29-auth-photo 1.4s ease-out both}
+.fc-auth .fc-auth-story::after{background:linear-gradient(180deg,#102e2940,transparent 35%,#102e29b3)!important}
+.fc29-google{margin-top:22px;display:grid;gap:12px;font-family:'Segoe UI',Arial,sans-serif;color:#40594e;font-size:13px}
+.fc29-google-divider{display:flex;align-items:center;gap:12px;color:#64756b;font-size:12px;white-space:nowrap}
+.fc29-google-divider span{height:1px;background:#d6dfd8;flex:1}
+.fc29-google-consent{display:flex;align-items:flex-start;gap:9px;font-size:12px;line-height:1.55;text-align:left}
+.fc29-google-consent input{margin-top:3px;accent-color:#17483b;flex-shrink:0}
+.fc29-google-consent a,.fc29-google-retry{color:#17483b;text-decoration:underline;text-underline-offset:3px}
+.fc29-google-host{width:100%;min-width:0;display:flex;justify-content:center;min-height:0}
+.fc29-google-host[aria-disabled=true]{opacity:.55;pointer-events:none}
+.fc29-google p,.fc29-google small{margin:0;line-height:1.55;text-align:center}.fc29-google-error{color:#a33f36}
+.fc29-google-retry{justify-self:center;padding:8px;background:transparent;border:0;cursor:pointer}
+@keyframes fc29-auth-photo{from{transform:scale(1.045)}to{transform:scale(1)}}
+@media(max-width:900px){.fc-auth .fc-auth-form-wrap{padding:25px 0}.fc29-google{margin-bottom:10px}}
+@media(prefers-reduced-motion:reduce){.fc-auth .fc-auth-story::before{animation:none!important;transform:none!important}}

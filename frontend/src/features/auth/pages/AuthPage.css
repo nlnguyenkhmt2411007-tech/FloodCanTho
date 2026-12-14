@@ -1,0 +1,513 @@
+.fc-auth,
+.fc-auth * {
+  box-sizing: border-box;
+}
+
+.fc-auth {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 1.06fr 1fr;
+  background: #f8f7f2;
+  color: #173a45;
+  font-family: Inter, 'Segoe UI', sans-serif;
+  line-height: 1.5;
+}
+
+.fc-auth-story {
+  position: relative;
+  min-height: 100%;
+  background:
+    linear-gradient(
+      160deg,
+      rgba(13, 42, 51, .9) 0%,
+      rgba(19, 58, 69, .42) 48%,
+      rgba(13, 42, 51, .94) 100%
+    ),
+    url('/cantho-ninhkieu.jpg') center / cover no-repeat;
+  background-color: #173a45;
+  color: #fff;
+}
+
+.fc-auth-story-content {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(32px, 5vw, 84px);
+}
+
+.fc-auth-brand {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: #fff;
+}
+
+.fc-auth-brand strong {
+  display: block;
+  font-size: 25px;
+  letter-spacing: -.035em;
+  font-weight: 750;
+}
+
+.fc-auth-brand small {
+  display: block;
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: .16em;
+  color: #e6cca4;
+}
+
+.fc-auth-story-copy {
+  max-width: 620px;
+  padding: 60px 0;
+}
+
+.fc-auth-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #f0d8b1;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: .15em;
+}
+
+.fc-auth-story h1 {
+  margin: 26px 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  font-size: clamp(38px, 4.5vw, 72px);
+  line-height: 1.13;
+  letter-spacing: -.04em;
+}
+
+.fc-auth-story h1 em {
+  color: #f1d6ac;
+  font-weight: 400;
+}
+
+.fc-auth-story-copy > p {
+  font-size: 16px;
+  line-height: 1.85;
+  color: #eef4f1;
+  max-width: 490px;
+}
+
+.fc-auth-story-note {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  border-top: 1px solid #ffffff40;
+  margin-top: 35px;
+  padding-top: 24px;
+  font-size: 13px;
+  color: #e8eeea;
+  max-width: 450px;
+}
+
+.fc-auth-story-note svg {
+  flex-shrink: 0;
+  color: #e6cca4;
+}
+
+.fc-auth-photo-caption {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  color: #f1dfc2;
+}
+
+.fc-auth-main {
+  display: flex;
+  flex-direction: column;
+  background: #fdfcf9;
+  min-width: 0;
+  padding: 30px clamp(25px, 5vw, 80px);
+}
+
+.fc-auth-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: .1em;
+  color: #857457;
+}
+
+.fc-auth-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #36565d;
+  font-size: 13px;
+  letter-spacing: 0;
+  text-decoration: none;
+}
+
+.fc-auth-form-wrap {
+  width: 100%;
+  max-width: 440px;
+  margin: auto;
+  padding: 45px 0;
+}
+
+.fc-auth-heading-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  background: #e7efeb;
+  border: 1px solid #d5e1de;
+  border-radius: 15px;
+  color: #0f766e;
+  margin-bottom: 22px;
+}
+
+.fc-auth-form-heading h2 {
+  font-size: clamp(26px, 2.7vw, 37px);
+  line-height: 1.2;
+  font-weight: 750;
+  letter-spacing: -.035em;
+  margin: 0 0 12px;
+}
+
+.fc-auth-form-heading p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #64747a;
+  margin: 0 0 26px;
+}
+
+.fc-auth-tabs {
+  display: flex;
+  padding: 4px;
+  gap: 4px;
+  border: 1px solid #dfe6e0;
+  border-radius: 11px;
+  background: #edf1ed;
+  margin-bottom: 25px;
+}
+
+.fc-auth-tabs a {
+  width: 50%;
+  text-align: center;
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 650;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #52696c;
+}
+
+.fc-auth-tabs a.active {
+  color: #173a45;
+  background: #fff;
+  box-shadow: 0 1px 5px #173a4510;
+}
+
+.fc-auth-form fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+  border: 0;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.fc-auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 650;
+  color: #284851;
+}
+
+.fc-auth-field input {
+  width: 100%;
+  height: 49px;
+  border: 1px solid #d5dfdb;
+  border-radius: 9px;
+  padding: 0 14px;
+  background: #fff;
+  color: #173a45;
+  font-family: inherit;
+  font-weight: 400;
+  font-size: 14px;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.fc-auth-field input:focus {
+  border-color: #0f766e;
+  box-shadow: 0 0 0 3px #0f766e16;
+}
+
+.fc-auth-field input::placeholder {
+  color: #8b999c;
+}
+
+.fc-auth-field small {
+  font-weight: 400;
+  color: #667c80;
+}
+
+.fc-auth-input-icon {
+  position: relative;
+}
+
+.fc-auth-input-icon > svg {
+  position: absolute;
+  left: 14px;
+  top: 15px;
+  color: #788e90;
+  pointer-events: none;
+}
+
+.fc-auth-input-icon input {
+  padding-left: 44px;
+  padding-right: 45px;
+}
+
+.fc-auth-eye {
+  position: absolute;
+  right: 9px;
+  top: 8px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: #607b80;
+  cursor: pointer;
+}
+
+.fc-auth-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.fc-auth-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  font-weight: 400;
+  color: #52696e;
+  cursor: pointer;
+}
+
+.fc-auth-check input {
+  accent-color: #0f766e;
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.fc-auth-options a,
+.fc-auth-bottom-link a,
+.fc-auth-link-button,
+.fc-auth-feedback a {
+  color: #0f766e;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.fc-auth-submit {
+  width: 100%;
+  min-height: 50px;
+  border: 0;
+  border-radius: 9px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  background: #173a45;
+  color: #f8ebd4;
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .15s, box-shadow .15s;
+}
+
+.fc-auth-submit:hover:not(:disabled) {
+  background: #204c57;
+  box-shadow: 0 4px 12px #173a4520;
+}
+
+.fc-auth button:disabled {
+  cursor: not-allowed;
+  opacity: .55;
+}
+
+.fc-auth-consent details {
+  font-size: 12px;
+  color: #60767c;
+  margin: 10px 0 0 23px;
+}
+
+.fc-auth-consent summary {
+  cursor: pointer;
+  color: #0f766e;
+}
+
+.fc-auth-consent details p {
+  line-height: 1.7;
+  margin-top: 10px;
+}
+
+.fc-auth-feedback {
+  border-radius: 9px;
+  padding: 13px 15px;
+  margin-bottom: 18px;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.fc-auth-feedback.error {
+  color: #991b1b;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}
+
+.fc-auth-feedback.success {
+  color: #166534;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+
+.fc-auth-feedback a {
+  display: block;
+  margin-top: 5px;
+}
+
+.fc-auth-success-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 25px;
+  border: 1px solid #d5e1de;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.fc-auth-success-panel > svg {
+  color: #0f766e;
+}
+
+.fc-auth-success-panel h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.fc-auth-success-panel p {
+  margin: 0 0 7px;
+  font-size: 14px;
+  color: #52696e;
+  line-height: 1.8;
+}
+
+.fc-auth-link-button {
+  display: block;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  margin: 17px auto 0;
+  font-size: 12px;
+}
+
+.fc-auth-bottom-link {
+  text-align: center;
+  margin-top: 24px;
+  color: #64747a;
+  font-size: 13px;
+}
+
+.fc-auth-security {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: #7b8e8e;
+  font-size: 11px;
+  border-top: 1px solid #e1e7e1;
+  margin-top: 28px;
+  padding-top: 20px;
+}
+
+.fc-auth-footer {
+  text-align: center;
+  color: #84918d;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.fc-auth a:focus-visible,
+.fc-auth button:focus-visible {
+  outline: 2px solid #0f766e;
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .fc-auth {
+    grid-template-columns: 1fr;
+  }
+
+  .fc-auth-story-content {
+    min-height: 210px;
+    padding: 25px;
+  }
+
+  .fc-auth-story-copy {
+    padding: 28px 0 10px;
+  }
+
+  .fc-auth-story h1 {
+    font-size: 34px;
+    margin: 12px 0;
+  }
+
+  .fc-auth-story-copy > p,
+  .fc-auth-story-note,
+  .fc-auth-photo-caption {
+    display: none;
+  }
+
+  .fc-auth-main {
+    min-height: 65vh;
+    padding: 23px;
+  }
+
+  .fc-auth-form-wrap {
+    padding: 35px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-auth * {
+    transition: none !important;
+  }
+}
+
+/* EDITORIAL UI 2.2 OVERRIDES */
+.fc-auth{grid-template-columns:48% 52%;background:#f8f7f2;color:#173a35}.fc-auth-story{overflow:hidden;isolation:isolate;background:#224c40}.fc-auth-story:before{content:"";position:absolute;inset:0;z-index:-2;background:url('/cantho-ninhkieu.jpg') center/cover no-repeat;animation:fce-auth-photo 1.5s ease-out both}.fc-auth-story:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,34,29,.55),rgba(12,34,29,.12) 40%,rgba(12,34,29,.76))}.fc-auth-story-content{padding:clamp(30px,5vw,75px)}.fc-auth-brand strong{font:400 29px Georgia,serif;letter-spacing:-.035em}.fc-auth-brand small{color:#f0e7d4}.fc-auth-story-copy{animation:fce-auth-enter .75s .1s both}.fc-auth-story h1{font-size:clamp(38px,4.4vw,70px);line-height:1.12}.fc-auth-story h1 em{color:#e0e8d1}.fc-auth-main{background:#fdfcf8;padding:32px clamp(25px,6vw,100px)}.fc-auth-form-wrap{max-width:440px;animation:fce-auth-enter .55s ease-out both}.fc-auth-heading-icon{display:none}.fc-auth-form-heading h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(32px,3vw,46px);color:#224c40;letter-spacing:-.04em}.fc-auth-form-heading p{color:#53675d}.fc-auth-tabs{border:0;border-bottom:1px solid #d6dfd4;border-radius:0;background:transparent;padding:0;gap:0;margin-bottom:28px}.fc-auth-tabs a{border-radius:0;border-bottom:2px solid transparent;padding:13px 10px;color:#53675d}.fc-auth-tabs a.active{background:transparent;color:#285344;border-bottom-color:#285344;box-shadow:none}.fc-auth-field{color:#284d3e}.fc-auth-field input{height:52px;border-radius:7px;border-color:#d4ddd2;color:#173a35}.fc-auth-field input:focus{border-color:#587663;box-shadow:0 0 0 3px #58766315}.fc-auth-input-icon>svg{top:17px}.fc-auth-eye{top:9px}.fc-auth-submit{border-radius:99px;background:#285344;color:#fff;transition:transform .2s,background .2s}.fc-auth-submit:hover:not(:disabled){background:#193e32;transform:translateY(-2px)}.fc-auth-options a,.fc-auth-bottom-link a,.fc-auth-link-button,.fc-auth-feedback a{color:#285344}.fc-auth-security,.fc-auth-footer{color:#53675d}@keyframes fce-auth-photo{from{transform:scale(1.05)}to{transform:scale(1)}}@keyframes fce-auth-enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}@media(max-width:900px){.fc-auth{grid-template-columns:1fr}.fc-auth-story-content{min-height:245px;padding:25px}.fc-auth-story-copy{padding:30px 0 10px}.fc-auth-story h1{font-size:34px}.fc-auth-main{padding:24px}.fc-auth-form-wrap{padding:35px 0}}@media(prefers-reduced-motion:reduce){.fc-auth *, .fc-auth *:before,.fc-auth *:after{animation:none!important;transition:none!important}}
+
+/* V2.3 Vietnamese typography */
+.fc-auth-story h1,.fc-auth-form-heading h2,.fc-auth-brand strong{font-family:"Times New Roman",Georgia,serif;letter-spacing:normal;font-variant-ligatures:none;word-break:normal}.fc-auth-main{background:#fdfbf5}.fc-auth-submit{background:#245344}.fc-auth-story h1 em{color:#e8e8c6}.fc-auth-story-note{font-size:12px}

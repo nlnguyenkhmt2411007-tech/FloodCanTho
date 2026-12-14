@@ -1,0 +1,242 @@
+/**
+ * FloodCanTho UI 2.2
+ * Development Showcase Styles
+ */
+
+ @import "./tokens.css";
+
+ .fc-showcase {
+   min-height: 100vh;
+   min-width: 0;
+ 
+   background: var(--fc-background);
+   color: var(--fc-text);
+ 
+   font-family: var(--fc-font-sans);
+   line-height: var(--fc-line-normal);
+ }
+ 
+ .fc-showcase__header {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   flex-wrap: wrap;
+ 
+   gap: var(--fc-space-4);
+ 
+   padding: var(--fc-space-4)
+            var(--fc-space-8);
+ 
+   background: var(--fc-surface);
+ 
+   border-bottom: 1px solid var(--fc-border);
+ }
+ 
+ .fc-showcase__brand {
+   display: flex;
+   align-items: center;
+ 
+   gap: var(--fc-space-3);
+ 
+   min-width: 0;
+ }
+ 
+ .fc-showcase__brand strong {
+   font-size: var(--fc-font-xl);
+   font-weight: 800;
+ }
+ 
+ .fc-showcase__brand p {
+   margin: 0;
+ 
+   color: var(--fc-text-secondary);
+ 
+   font-size: var(--fc-font-xs);
+ }
+ 
+ .fc-showcase__logo {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+ 
+   width: 46px;
+   height: 46px;
+ 
+   flex-shrink: 0;
+ 
+   border-radius: var(--fc-radius-lg);
+ 
+   background: var(--fc-primary);
+ 
+   color: var(--fc-text-inverse);
+ }
+ 
+ .fc-showcase__logo svg {
+   width: 26px;
+   height: 26px;
+ }
+ 
+ .fc-showcase__actions {
+   display: flex;
+   align-items: center;
+   flex-wrap: wrap;
+ 
+   gap: var(--fc-space-3);
+ }
+ 
+ .fc-showcase__home-link {
+   padding: var(--fc-space-2);
+ 
+   color: var(--fc-text);
+ 
+   font-size: var(--fc-font-sm);
+   font-weight: 600;
+ 
+   text-decoration: underline;
+   text-underline-offset: 4px;
+ }
+ 
+ .fc-showcase__home-link:focus-visible {
+   outline: 2px solid var(--fc-accent);
+   outline-offset: 3px;
+ }
+ 
+ .fc-showcase__main {
+   display: flex;
+   flex-direction: column;
+ 
+   width: 100%;
+   max-width: 1200px;
+ 
+   margin: 0 auto;
+ 
+   padding: var(--fc-space-8)
+            var(--fc-space-6);
+ 
+   gap: var(--fc-space-6);
+ }
+ 
+ .fc-showcase__intro {
+   display: flex;
+   flex-direction: column;
+   align-items: flex-start;
+ 
+   gap: var(--fc-space-4);
+ 
+   padding: var(--fc-space-4) 0;
+ }
+ 
+ .fc-showcase__intro h1 {
+   margin: 0;
+ 
+   font-size: clamp(2rem, 4vw, 3.5rem);
+ 
+   font-weight: 800;
+   letter-spacing: -0.035em;
+ 
+   line-height: var(--fc-line-tight);
+ }
+ 
+ .fc-showcase__intro > p {
+   max-width: 720px;
+ 
+   margin: 0;
+ 
+   color: var(--fc-text-secondary);
+ 
+   font-size: var(--fc-font-base);
+ 
+   line-height: var(--fc-line-relaxed);
+ }
+ 
+ .fc-showcase__row {
+   display: flex;
+   align-items: center;
+   flex-wrap: wrap;
+ 
+   gap: var(--fc-space-3);
+ 
+   margin-bottom: var(--fc-space-4);
+ }
+ 
+ .fc-showcase__row:last-child {
+   margin-bottom: 0;
+ }
+ 
+ .fc-showcase__grid {
+   display: grid;
+ 
+   grid-template-columns:
+     repeat(2, minmax(0, 1fr));
+ 
+   gap: var(--fc-space-4);
+ }
+ 
+ .fc-showcase__stack,
+ .fc-showcase__flex {
+   display: flex;
+   flex-direction: column;
+ 
+   min-width: 0;
+ 
+   gap: var(--fc-space-3);
+ }
+ 
+ .fc-showcase__flex {
+   flex: 1;
+ }
+ 
+ .fc-showcase__stack + .fc-showcase__row {
+   margin-top: var(--fc-space-6);
+ }
+ 
+ .fc-showcase__field {
+   margin-top: var(--fc-space-5);
+ }
+ 
+ .fc-showcase__pagination {
+   margin-top: var(--fc-space-6);
+ 
+   padding-top: var(--fc-space-4);
+ 
+   border-top: 1px solid var(--fc-border);
+ 
+   font-size: var(--fc-font-sm);
+ 
+   font-variant-numeric: tabular-nums;
+ }
+ 
+ .fc-showcase__footer {
+   padding: var(--fc-space-6);
+ 
+   border-top: 1px solid var(--fc-border);
+ 
+   color: var(--fc-text-secondary);
+ 
+   text-align: center;
+ 
+   font-size: var(--fc-font-xs);
+ }
+ 
+ @media (max-width: 640px) {
+ 
+   .fc-showcase__header {
+     padding: var(--fc-space-4);
+   }
+ 
+   .fc-showcase__main {
+     padding: var(--fc-space-4);
+ 
+     gap: var(--fc-space-4);
+   }
+ 
+   .fc-showcase__grid {
+     grid-template-columns: minmax(0, 1fr);
+   }
+ 
+   .fc-showcase__actions {
+     width: 100%;
+   }
+ 
+ }
+ 

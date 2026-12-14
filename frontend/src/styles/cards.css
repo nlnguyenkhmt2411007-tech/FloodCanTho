@@ -1,0 +1,236 @@
+/**
+ * FloodCanTho UI 2.2
+ * Card Component Styles
+ */
+
+ @import "./tokens.css";
+
+
+ /* ==================================================
+    01. BASE CARD
+    ================================================== */
+ 
+ .fc-card {
+   display: flex;
+   flex-direction: column;
+ 
+   min-width: 0;
+ 
+   gap: var(--fc-space-4);
+ 
+   border: 1px solid var(--fc-border);
+   border-radius: var(--fc-radius-lg);
+ 
+   background: var(--fc-surface);
+ 
+   color: var(--fc-text);
+ 
+   font-family: var(--fc-font-sans);
+ }
+ 
+ 
+ /* ==================================================
+    02. VARIANTS
+    ================================================== */
+ 
+ .fc-card--default {
+   box-shadow: var(--fc-shadow-sm);
+ }
+ 
+ .fc-card--outlined {
+   border-color: var(--fc-border-strong);
+ 
+   box-shadow: none;
+ }
+ 
+ .fc-card--elevated {
+   box-shadow: var(--fc-shadow-md);
+ }
+ 
+ .fc-card--muted {
+   background: var(--fc-surface-muted);
+ 
+   box-shadow: none;
+ }
+ 
+ 
+ /* ==================================================
+    03. PADDING
+    ================================================== */
+ 
+ .fc-card--padding-none {
+   padding: 0;
+ }
+ 
+ .fc-card--padding-sm {
+   padding: var(--fc-space-3);
+ }
+ 
+ .fc-card--padding-md {
+   padding: var(--fc-space-5);
+ }
+ 
+ .fc-card--padding-lg {
+   padding: var(--fc-space-6);
+ }
+ 
+ 
+ /* ==================================================
+    04. HEADER
+    ================================================== */
+ 
+ .fc-card__header {
+   display: flex;
+   align-items: flex-start;
+ 
+   min-width: 0;
+ 
+   gap: var(--fc-space-3);
+ }
+ 
+ .fc-card__header--divider {
+   padding-bottom: var(--fc-space-4);
+ 
+   border-bottom: 1px solid var(--fc-border);
+ }
+ 
+ .fc-card__heading {
+   display: flex;
+   flex: 1;
+   flex-direction: column;
+ 
+   min-width: 0;
+ 
+   gap: var(--fc-space-1);
+ }
+ 
+ .fc-card__icon {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+ 
+   flex-shrink: 0;
+ 
+   width: 44px;
+   height: 44px;
+ 
+   border-radius: var(--fc-radius-md);
+ 
+   background: var(--fc-surface-muted);
+ 
+   color: var(--fc-primary);
+ }
+ 
+ .fc-card__icon > svg {
+   width: 22px;
+   height: 22px;
+ }
+ 
+ .fc-card__action {
+   display: flex;
+   align-items: center;
+   flex-shrink: 0;
+ 
+   gap: var(--fc-space-2);
+ }
+ 
+ 
+ /* ==================================================
+    05. TYPOGRAPHY
+    ================================================== */
+ 
+ .fc-card__title {
+   margin: 0;
+ 
+   color: var(--fc-text);
+ 
+   font-size: var(--fc-font-lg);
+   font-weight: 700;
+ 
+   line-height: var(--fc-line-tight);
+ 
+   overflow-wrap: anywhere;
+ }
+ 
+ .fc-card__description {
+   margin: 0;
+ 
+   color: var(--fc-text-secondary);
+ 
+   font-size: var(--fc-font-sm);
+ 
+   line-height: var(--fc-line-relaxed);
+ 
+   overflow-wrap: anywhere;
+ }
+ 
+ 
+ /* ==================================================
+    06. CONTENT AND FOOTER
+    ================================================== */
+ 
+ .fc-card__content {
+   min-width: 0;
+ }
+ 
+ .fc-card__footer {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+ 
+   flex-wrap: wrap;
+ 
+   gap: var(--fc-space-3);
+ 
+   min-width: 0;
+ }
+ 
+ .fc-card__footer--divider {
+   padding-top: var(--fc-space-4);
+ 
+   border-top: 1px solid var(--fc-border);
+ }
+ 
+ 
+ /* ==================================================
+    07. DARK THEME
+    ================================================== */
+ 
+ .dark .fc-card--default,
+ .dark .fc-card--elevated {
+   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+ }
+ 
+ 
+ /* ==================================================
+    08. RESPONSIVE
+    ================================================== */
+ 
+ @media (max-width: 480px) {
+ 
+   .fc-card--padding-md,
+   .fc-card--padding-lg {
+     padding: var(--fc-space-4);
+   }
+ 
+   .fc-card__header {
+     flex-wrap: wrap;
+   }
+ 
+   .fc-card__icon {
+     width: 38px;
+     height: 38px;
+   }
+ 
+   .fc-card__icon > svg {
+     width: 18px;
+     height: 18px;
+   }
+ 
+   .fc-card__action {
+     flex-shrink: 1;
+     flex-wrap: wrap;
+   }
+ 
+ }
+ 
