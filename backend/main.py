@@ -14,8 +14,32 @@ from backend.routing import router as routing_router
 from backend.route_flood import router as route_flood_router
 from backend.ml_predict import router as ml_router
 
+from contextlib import asynccontextmanager
+from backend.community_api_v2 import router as community_router
+from backend.database_migrations_v2 import run_all_migrations
+
+from backend.database_migrations_v3 import run_migration_v3
+
+from backend.auth_api import router as auth_router
+
+from backend.admin_api import router as admin_router
+
+from backend.auth_config import load_auth_api_settings
+
+from backend.auth_middleware import AuthSecurityMiddleware
+from backend.community_middleware import CommunitySecurityMiddleware
+
+
 
 ROOT = Path(__file__).resolve().parents[1]
+
+# Load environment variables from project .env
+from dotenv import load_dotenv
+
+load_dotenv(ROOT / ".env", override=False)
+
+AUTH_API_SETTINGS = load_auth_api_settings()
+
 DATA_DIR = ROOT / "data" / "raw"
 
 RETURN_PERIODS = [2, 5, 10, 20, 50, 100]
@@ -37,21 +61,60 @@ def get_raster_path(period: int) -> Path:
     return compressed
 
 
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+
+    # Authentication and Google authentication.
+    run_all_migrations()
+
+    # Community ownership and moderation.
+    run_migration_v3()
+
+    yield
+
+
 app = FastAPI(
+    lifespan=lifespan,
     title="FloodCanTho API",
     description=(
         "API tra cuu do sau ngap mo phong "
         "va tim kiem dia chi tai Can Tho"
     ),
-    version="1.2.0",
+    version="2.0.0",
 )
 
 # CORS phuc vu ung dung demo.
+# Authentication HTTP security.
+app.add_middleware(
+    AuthSecurityMiddleware,
+)
+
+app.add_middleware(
+    CommunitySecurityMiddleware,
+)
+
+# CORS must be outside the authentication middleware.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_methods=["GET", "POST"],
-    allow_headers=["*"],
+    allow_origins=list(
+        AUTH_API_SETTINGS.allowed_origins
+    ),
+    allow_credentials=True,
+    allow_methods=[
+        "GET",
+        "POST",
+        "PATCH",
+        "OPTIONS",
+    ],
+    allow_headers=[
+        "Content-Type",
+        "Accept",
+    ],
+    expose_headers=[
+        "Retry-After",
+    ],
+    max_age=600,
 )
 
 # Dang ky Geoapify router.
@@ -59,6 +122,12 @@ app.add_middleware(
 app.include_router(routing_router)
 app.include_router(route_flood_router)
 app.include_router(ml_router)
+app.include_router(community_router)
+app.include_router(auth_router)
+app.include_router(admin_router)
+
+from backend.community_social import router as community_social_router
+app.include_router(community_social_router)
 
 
 class FloodRequest(BaseModel):

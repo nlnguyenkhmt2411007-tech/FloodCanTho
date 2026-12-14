@@ -431,7 +431,7 @@ export const MapView: React.FC<MapViewProps> = ({
       }
     };
 
-    fetch('/data/flood_road_points_100years.geojson', {
+    fetch('/data/flood_road_points_100years.geojson', { credentials: 'omit',
       signal: controller.signal,
     })
       .then((response) => {
@@ -619,7 +619,7 @@ export const MapView: React.FC<MapViewProps> = ({
           `?period=${selectedPeriod}` +
           `&step=${FLOOD_SAMPLE_STEP}`;
 
-        const response = await fetch(url, {
+        const response = await fetch(url, { credentials: 'omit',
           signal: controller.signal,
         });
 

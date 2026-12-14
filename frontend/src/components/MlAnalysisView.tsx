@@ -368,7 +368,7 @@ export const MlAnalysisView: React.FC<MlAnalysisViewProps> = ({
     <div className="mx-auto w-full max-w-[1800px] space-y-5 pb-12 pt-3 text-slate-900 dark:text-slate-100">
 
       {/* PAGE HEADER */}
-      <header className="relative overflow-hidden rounded-[26px] bg-gradient-to-r from-[#102A56] via-[#174684] to-[#1769A6] px-6 py-7 text-white shadow-lg shadow-blue-950/10 sm:px-8">
+      <header className="fc23-ml-banner relative overflow-hidden rounded-[26px] bg-gradient-to-r from-[#102A56] via-[#174684] to-[#1769A6] px-6 py-7 text-white shadow-lg shadow-blue-950/10 sm:px-8">
         <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full border-[45px] border-white/5" />
         <div className="pointer-events-none absolute bottom-[-100px] right-1/4 h-48 w-48 rounded-full bg-sky-400/10 blur-3xl" />
 
@@ -404,7 +404,7 @@ export const MlAnalysisView: React.FC<MlAnalysisViewProps> = ({
       </header>
 
       {/* MAP + CONTROL PANEL */}
-      <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)]">
+      <div className="fc28-layout grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)]">
 
         {/* MAP */}
         <section className={`${cardClass} min-w-0 overflow-hidden`}>

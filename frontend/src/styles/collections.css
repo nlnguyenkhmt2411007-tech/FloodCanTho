@@ -1,0 +1,311 @@
+/**
+ * FloodCanTho UI 2.2
+ * Empty State and Pagination Styles
+ */
+
+ @import "./tokens.css";
+
+ /* ==================================================
+    01. EMPTY STATE
+    ================================================== */
+ 
+ .fc-empty-state {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   justify-content: center;
+ 
+   gap: var(--fc-space-5);
+ 
+   width: 100%;
+   min-width: 0;
+   min-height: 260px;
+ 
+   padding: var(--fc-space-10)
+            var(--fc-space-6);
+ 
+   color: var(--fc-text);
+ 
+   font-family: var(--fc-font-sans);
+ 
+   text-align: center;
+ }
+ 
+ .fc-empty-state--compact {
+   min-height: 140px;
+ 
+   padding: var(--fc-space-5);
+ 
+   gap: var(--fc-space-3);
+ }
+ 
+ 
+ /* ==================================================
+    02. EMPTY STATE ICON
+    ================================================== */
+ 
+ .fc-empty-state__icon {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+ 
+   flex-shrink: 0;
+ 
+   width: 76px;
+   height: 76px;
+ 
+   border: 1px solid var(--fc-border);
+   border-radius: 50%;
+ 
+   background: var(--fc-surface-muted);
+ 
+   color: var(--fc-primary);
+ }
+ 
+ .fc-empty-state__icon > svg {
+   width: 34px;
+   height: 34px;
+ 
+   stroke-width: 1.6;
+ }
+ 
+ .fc-empty-state--compact .fc-empty-state__icon {
+   width: 52px;
+   height: 52px;
+ }
+ 
+ .fc-empty-state--compact .fc-empty-state__icon > svg {
+   width: 24px;
+   height: 24px;
+ }
+ 
+ .fc-empty-state--search .fc-empty-state__icon {
+   color: var(--fc-info);
+ 
+   background: var(--fc-info-bg);
+ 
+   border-color: var(--fc-info-border);
+ }
+ 
+ .fc-empty-state--error .fc-empty-state__icon {
+   color: var(--fc-danger);
+ 
+   background: var(--fc-danger-bg);
+ 
+   border-color: var(--fc-danger-border);
+ }
+ 
+ .fc-empty-state--forbidden .fc-empty-state__icon {
+   color: var(--fc-warning);
+ 
+   background: var(--fc-warning-bg);
+ 
+   border-color: var(--fc-warning-border);
+ }
+ 
+ 
+ /* ==================================================
+    03. EMPTY STATE CONTENT
+    ================================================== */
+ 
+ .fc-empty-state__content {
+   display: flex;
+   flex-direction: column;
+ 
+   gap: var(--fc-space-2);
+ 
+   min-width: 0;
+   max-width: 440px;
+ }
+ 
+ .fc-empty-state__title {
+   margin: 0;
+ 
+   color: var(--fc-text);
+ 
+   font-size: var(--fc-font-xl);
+   font-weight: 700;
+ 
+   line-height: var(--fc-line-tight);
+ 
+   overflow-wrap: anywhere;
+ }
+ 
+ .fc-empty-state--compact .fc-empty-state__title {
+   font-size: var(--fc-font-base);
+ }
+ 
+ .fc-empty-state__description {
+   color: var(--fc-text-secondary);
+ 
+   font-size: var(--fc-font-sm);
+ 
+   line-height: var(--fc-line-relaxed);
+ 
+   overflow-wrap: anywhere;
+ }
+ 
+ .fc-empty-state__action {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+ 
+   flex-wrap: wrap;
+ 
+   gap: var(--fc-space-3);
+ 
+   max-width: 100%;
+ }
+ 
+ 
+ /* ==================================================
+    04. PAGINATION CONTAINER
+    ================================================== */
+ 
+ .fc-pagination {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+ 
+   flex-wrap: wrap;
+ 
+   width: 100%;
+   min-width: 0;
+ 
+   gap: var(--fc-space-4);
+ 
+   padding: var(--fc-space-4) 0;
+ 
+   font-family: var(--fc-font-sans);
+ }
+ 
+ .fc-pagination__summary {
+   margin: 0;
+ 
+   color: var(--fc-text-secondary);
+ 
+   font-size: var(--fc-font-sm);
+ 
+   line-height: var(--fc-line-normal);
+ }
+ 
+ .fc-pagination__summary strong {
+   color: var(--fc-text);
+ 
+   font-weight: 600;
+ 
+   font-variant-numeric: tabular-nums;
+ }
+ 
+ 
+ /* ==================================================
+    05. PAGINATION CONTROLS
+    ================================================== */
+ 
+ .fc-pagination__controls {
+   display: flex;
+   align-items: center;
+   justify-content: flex-end;
+ 
+   flex-wrap: wrap;
+ 
+   gap: var(--fc-space-1);
+ 
+   min-width: 0;
+   max-width: 100%;
+ 
+   margin-left: auto;
+ }
+ 
+ .fc-pagination__page {
+   min-width: 34px;
+   min-height: 34px;
+ 
+   padding: 6px 10px;
+ 
+   font-size: var(--fc-font-sm);
+ 
+   font-variant-numeric: tabular-nums;
+ }
+ 
+ .fc-pagination__controls .fc-icon-button {
+   width: 34px;
+   height: 34px;
+ }
+ 
+ .fc-pagination__ellipsis {
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+ 
+   min-width: 22px;
+ 
+   color: var(--fc-text-muted);
+ 
+   font-size: var(--fc-font-sm);
+ 
+   user-select: none;
+ }
+ 
+ 
+ /* ==================================================
+    06. RESPONSIVE
+    ================================================== */
+ 
+ @media (max-width: 640px) {
+ 
+   .fc-pagination {
+     flex-direction: column;
+     align-items: center;
+   }
+ 
+   .fc-pagination__summary {
+     text-align: center;
+   }
+ 
+   .fc-pagination__controls {
+     justify-content: center;
+ 
+     margin-left: 0;
+   }
+ 
+   .fc-pagination__edge {
+     display: none;
+   }
+ 
+   .fc-empty-state {
+     min-height: 220px;
+ 
+     padding: var(--fc-space-6)
+              var(--fc-space-4);
+   }
+ 
+   .fc-empty-state--compact {
+     min-height: 140px;
+   }
+ 
+   .fc-empty-state__title {
+     font-size: var(--fc-font-lg);
+   }
+ 
+ }
+ 
+ 
+ /* ==================================================
+    07. TOUCH DEVICES
+    ================================================== */
+ 
+ @media (pointer: coarse) {
+ 
+   .fc-pagination__page {
+     min-width: 44px;
+     min-height: 44px;
+   }
+ 
+   .fc-pagination__controls .fc-icon-button {
+     width: 44px;
+     height: 44px;
+   }
+ 
+ }
+ 

@@ -1,0 +1,350 @@
+/**
+ * FloodCanTho UI 2.2
+ * Native Modal and Confirmation Dialog Styles
+ */
+
+ @import "./tokens.css";
+
+
+ /* ==================================================
+    01. NATIVE DIALOG
+    ================================================== */
+ 
+ .fc-modal {
+   position: fixed;
+ 
+   inset: 0;
+ 
+   width: calc(100% - 32px);
+ 
+   max-width: 560px;
+ 
+   max-height: calc(100dvh - 32px);
+ 
+   margin: auto;
+   padding: 0;
+ 
+   border: none;
+   border-radius: var(--fc-radius-xl);
+ 
+   overflow: auto;
+ 
+   background: var(--fc-surface);
+ 
+   color: var(--fc-text);
+ 
+   font-family: var(--fc-font-sans);
+ 
+   box-shadow:
+     0 24px 80px rgba(15, 40, 48, 0.24);
+ }
+ 
+ .fc-modal:not([open]) {
+   display: none;
+ }
+ 
+ .fc-modal[open] {
+   animation: fc-modal-enter 180ms ease-out;
+ }
+ 
+ .fc-modal::backdrop {
+   background: rgba(15, 35, 44, 0.58);
+ 
+   backdrop-filter: blur(3px);
+ }
+ 
+ 
+ /* ==================================================
+    02. MODAL SIZES
+    ================================================== */
+ 
+ .fc-modal--sm {
+   max-width: 420px;
+ }
+ 
+ .fc-modal--md {
+   max-width: 560px;
+ }
+ 
+ .fc-modal--lg {
+   max-width: 760px;
+ }
+ 
+ .fc-modal--xl {
+   max-width: 1000px;
+ }
+ 
+ 
+ /* ==================================================
+    03. PANEL
+    ================================================== */
+ 
+ .fc-modal__panel {
+   display: flex;
+   flex-direction: column;
+ 
+   min-width: 0;
+ 
+   border: 1px solid var(--fc-border);
+   border-radius: inherit;
+ 
+   background: var(--fc-surface);
+ }
+ 
+ 
+ /* ==================================================
+    04. HEADER
+    ================================================== */
+ 
+ .fc-modal__header {
+   display: flex;
+   align-items: flex-start;
+ 
+   gap: var(--fc-space-3);
+ 
+   padding: var(--fc-space-6);
+ 
+   border-bottom: 1px solid var(--fc-border);
+ }
+ 
+ .fc-modal__heading {
+   display: flex;
+   flex: 1;
+   flex-direction: column;
+ 
+   min-width: 0;
+ 
+   gap: var(--fc-space-1);
+ }
+ 
+ .fc-modal__title {
+   margin: 0;
+ 
+   color: var(--fc-text);
+ 
+   font-size: var(--fc-font-xl);
+   font-weight: 700;
+ 
+   line-height: var(--fc-line-tight);
+ 
+   overflow-wrap: anywhere;
+ }
+ 
+ .fc-modal__title:focus {
+   outline: none;
+ }
+ 
+ .fc-modal__description {
+   color: var(--fc-text-secondary);
+ 
+   font-size: var(--fc-font-sm);
+ 
+   line-height: var(--fc-line-relaxed);
+ 
+   overflow-wrap: anywhere;
+ }
+ 
+ .fc-modal__icon {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+ 
+   flex-shrink: 0;
+ 
+   color: var(--fc-primary);
+ }
+ 
+ .fc-modal__icon > svg {
+   width: 24px;
+   height: 24px;
+ }
+ 
+ 
+ /* ==================================================
+    05. BODY
+    ================================================== */
+ 
+ .fc-modal__body {
+   min-width: 0;
+ 
+   padding: var(--fc-space-6);
+ 
+   color: var(--fc-text);
+ 
+   font-size: var(--fc-font-sm);
+ 
+   line-height: var(--fc-line-relaxed);
+ 
+   overflow-wrap: anywhere;
+ }
+ 
+ 
+ /* ==================================================
+    06. FOOTER
+    ================================================== */
+ 
+ .fc-modal__footer {
+   display: flex;
+   align-items: center;
+   justify-content: flex-end;
+ 
+   flex-wrap: wrap;
+ 
+   gap: var(--fc-space-3);
+ 
+   padding: var(--fc-space-4)
+            var(--fc-space-6);
+ 
+   border-top: 1px solid var(--fc-border);
+ 
+   border-radius:
+     0 0
+     var(--fc-radius-xl)
+     var(--fc-radius-xl);
+ 
+   background: var(--fc-surface-muted);
+ }
+ 
+ 
+ /* ==================================================
+    07. CONFIRMATION ICONS
+    ================================================== */
+ 
+ .fc-confirm-icon {
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+ 
+   width: 48px;
+   height: 48px;
+ 
+   border-radius: var(--fc-radius-lg);
+ }
+ 
+ .fc-confirm-icon > svg {
+   width: 25px;
+   height: 25px;
+ }
+ 
+ .fc-confirm-icon--primary {
+   color: var(--fc-primary);
+ 
+   background: var(--fc-surface-muted);
+ }
+ 
+ .fc-confirm-icon--success {
+   color: var(--fc-success);
+ 
+   background: var(--fc-success-bg);
+ }
+ 
+ .fc-confirm-icon--warning {
+   color: var(--fc-warning);
+ 
+   background: var(--fc-warning-bg);
+ }
+ 
+ .fc-confirm-icon--danger {
+   color: var(--fc-danger);
+ 
+   background: var(--fc-danger-bg);
+ }
+ 
+ 
+ /* ==================================================
+    08. CONFIRMATION CONTENT
+    ================================================== */
+ 
+ .fc-confirm__content {
+   display: flex;
+   flex-direction: column;
+ 
+   min-width: 0;
+ 
+   gap: var(--fc-space-4);
+ }
+ 
+ 
+ /* ==================================================
+    09. DARK THEME
+    ================================================== */
+ 
+ .dark .fc-modal {
+   box-shadow:
+     0 24px 80px rgba(0, 0, 0, 0.45);
+ }
+ 
+ .dark .fc-modal::backdrop {
+   background: rgba(0, 0, 0, 0.72);
+ }
+ 
+ 
+ /* ==================================================
+    10. ANIMATION
+    ================================================== */
+ 
+ @keyframes fc-modal-enter {
+ 
+   from {
+     opacity: 0;
+     transform: translateY(8px) scale(0.99);
+   }
+ 
+   to {
+     opacity: 1;
+     transform: translateY(0) scale(1);
+   }
+ 
+ }
+ 
+ 
+ /* ==================================================
+    11. RESPONSIVE
+    ================================================== */
+ 
+ @media (max-width: 480px) {
+ 
+   .fc-modal {
+     width: calc(100% - 24px);
+ 
+     max-height: calc(100dvh - 24px);
+   }
+ 
+   .fc-modal__header,
+   .fc-modal__body,
+   .fc-modal__footer {
+     padding: var(--fc-space-4);
+   }
+ 
+   .fc-modal__title {
+     font-size: var(--fc-font-lg);
+   }
+ 
+   .fc-confirm-icon {
+     width: 40px;
+     height: 40px;
+   }
+ 
+   .fc-modal__footer > .fc-button {
+     flex: 1 1 120px;
+   }
+ 
+ }
+ 
+ 
+ /* ==================================================
+    12. REDUCED MOTION
+    ================================================== */
+ 
+ @media (prefers-reduced-motion: reduce) {
+ 
+   .fc-modal[open] {
+     animation: none;
+   }
+ 
+   .fc-modal::backdrop {
+     backdrop-filter: none;
+   }
+ 
+ }
+ 

@@ -115,6 +115,26 @@ def ml_predict(request: MLPredictRequest):
             }
 
         # Lấy vị trí pixel và tọa độ tâm pixel.
+        # Check NoData before ML inference.
+        sample = next(src.sample([(x, y)], masked=True))
+        value = sample[0]
+
+        if (
+            bool(getattr(value, "mask", False))
+            or not math.isfinite(float(value))
+            or float(value) < 0
+        ):
+            return {
+                "status": "no_data",
+                "latitude": request.latitude,
+                "longitude": request.longitude,
+                "return_period_years": period,
+                "ml_model": request.model_name,
+                "ml_probability": None,
+                "ml_prediction": None,
+                "message": "Khong co du lieu raster tai vi tri nay",
+            }
+
         row, col = src.index(x, y)
 
         if not (

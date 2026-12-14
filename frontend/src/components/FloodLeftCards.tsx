@@ -47,7 +47,7 @@ export function FloodLeftCards({ showOverview = true }: { showOverview?: boolean
   const [error, setError] = useState(false);
   useEffect(() => {
     const controller = new AbortController();
-    fetch('/data/flood_road_points_100years.geojson', { signal: controller.signal })
+    fetch('/data/flood_road_points_100years.geojson', { credentials: 'omit', signal: controller.signal })
       .then((response) => { if (!response.ok) throw new Error('GeoJSON not found'); return response.json(); })
       .then((data: { features?: Array<{ properties?: Record<string, unknown> }> }) => {
         const result: Counts = { green: 0, yellow: 0, red: 0, total: 0 };

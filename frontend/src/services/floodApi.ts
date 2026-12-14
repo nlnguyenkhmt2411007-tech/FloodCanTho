@@ -122,7 +122,7 @@ export async function checkBackendHealth(): Promise<{
   try {
     const res = await fetch(
       `${baseUrl}/api/health`,
-      {
+      { credentials: 'omit',
         method: 'GET',
         headers: {
           Accept: 'application/json',
@@ -220,7 +220,7 @@ export async function requestFloodPrediction(
   try {
     const res = await fetch(
       `${baseUrl}/api/predict`,
-      {
+      { credentials: 'omit',
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -309,7 +309,7 @@ export async function requestMlPrediction(
   );
 
   try {
-    const res = await fetch(`${baseUrl}/api/ml-predict`, {
+    const res = await fetch(`${baseUrl}/api/ml-predict`, { credentials: 'omit',
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

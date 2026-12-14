@@ -1,0 +1,208 @@
+/**
+ * FloodCanTho UI 2.2
+ * Global Design Tokens
+ */
+
+ :root {
+    /* ==============================
+       01. BRAND COLORS
+       ============================== */
+  
+    --fc-brand-50: #f0f7f7;
+    --fc-brand-100: #dcebea;
+    --fc-brand-200: #bfd8d8;
+    --fc-brand-300: #94bcbe;
+    --fc-brand-400: #60979c;
+    --fc-brand-500: #377781;
+    --fc-brand-600: #285e69;
+    --fc-brand-700: #204c57;
+    --fc-brand-800: #173a45;
+    --fc-brand-900: #102b36;
+  
+    --fc-primary: #173a45;
+    --fc-primary-hover: #204c57;
+  
+    --fc-accent: #0f766e;
+    --fc-accent-hover: #115e59;
+  
+    --fc-gold: #c6ac84;
+    --fc-gold-light: #f9e7c7;
+  
+    /* ==============================
+       02. SURFACE COLORS
+       ============================== */
+  
+    --fc-background: #f8f7f2;
+    --fc-surface: #ffffff;
+    --fc-surface-muted: #f1f5f3;
+    --fc-surface-hover: #e8eee9;
+  
+    --fc-border: #d5e1de;
+    --fc-border-strong: #afc4c1;
+  
+    /* ==============================
+       03. TEXT COLORS
+       ============================== */
+  
+    --fc-text: #173a45;
+    --fc-text-secondary: #4d646a;
+    --fc-text-muted: #64748b;
+    --fc-text-inverse: #ffffff;
+  
+    /* ==============================
+       04. SEMANTIC COLORS
+       ============================== */
+  
+    --fc-success: #15803d;
+    --fc-success-bg: #f0fdf4;
+    --fc-success-border: #bbf7d0;
+  
+    --fc-warning: #b45309;
+    --fc-warning-bg: #fffbeb;
+    --fc-warning-border: #fde68a;
+  
+    --fc-danger: #b91c1c;
+    --fc-danger-bg: #fef2f2;
+    --fc-danger-border: #fecaca;
+  
+    --fc-info: #1d4ed8;
+    --fc-info-bg: #eff6ff;
+    --fc-info-border: #bfdbfe;
+  
+    --fc-neutral: #475569;
+    --fc-neutral-bg: #f1f5f9;
+    --fc-neutral-border: #e2e8f0;
+  
+    /* ==============================
+       05. TYPOGRAPHY
+       ============================== */
+  
+    --fc-font-sans:
+      "Inter",
+      "Segoe UI",
+      system-ui,
+      -apple-system,
+      sans-serif;
+  
+    --fc-font-mono:
+      "Cascadia Code",
+      Consolas,
+      monospace;
+  
+    --fc-font-xs: 0.75rem;
+    --fc-font-sm: 0.875rem;
+    --fc-font-base: 1rem;
+    --fc-font-lg: 1.125rem;
+    --fc-font-xl: 1.25rem;
+    --fc-font-2xl: 1.5rem;
+    --fc-font-3xl: 1.875rem;
+    --fc-font-4xl: 2.25rem;
+  
+    --fc-line-tight: 1.25;
+    --fc-line-normal: 1.5;
+    --fc-line-relaxed: 1.7;
+  
+    /* ==============================
+       06. SPACING
+       ============================== */
+  
+    --fc-space-1: 0.25rem;
+    --fc-space-2: 0.5rem;
+    --fc-space-3: 0.75rem;
+    --fc-space-4: 1rem;
+    --fc-space-5: 1.25rem;
+    --fc-space-6: 1.5rem;
+    --fc-space-8: 2rem;
+    --fc-space-10: 2.5rem;
+    --fc-space-12: 3rem;
+  
+    /* ==============================
+       07. BORDER RADIUS
+       ============================== */
+  
+    --fc-radius-sm: 6px;
+    --fc-radius-md: 10px;
+    --fc-radius-lg: 14px;
+    --fc-radius-xl: 18px;
+    --fc-radius-2xl: 24px;
+    --fc-radius-full: 9999px;
+  
+    /* ==============================
+       08. SHADOWS
+       ============================== */
+  
+    --fc-shadow-sm:
+      0 2px 6px rgba(23, 58, 69, 0.06);
+  
+    --fc-shadow-md:
+      0 6px 20px rgba(23, 58, 69, 0.08);
+  
+    --fc-shadow-lg:
+      0 12px 36px rgba(23, 58, 69, 0.12);
+  
+    /* ==============================
+       09. LAYOUT
+       ============================== */
+  
+    --fc-header-height: 76px;
+    --fc-container-width: 1440px;
+    --fc-dashboard-width: 1760px;
+    --fc-sidebar-width: 260px;
+    --fc-control-height: 44px;
+  
+    /* ==============================
+       10. INTERACTION
+       ============================== */
+  
+    --fc-transition-fast: 150ms;
+    --fc-transition-normal: 200ms;
+  
+    --fc-focus-ring:
+      0 0 0 3px rgba(15, 118, 110, 0.25);
+  }
+  
+  /* ==============================
+     11. DARK THEME
+     ============================== */
+  
+  .dark {
+    --fc-background: #0d2028;
+    --fc-surface: #102b36;
+    --fc-surface-muted: #173a45;
+    --fc-surface-hover: #204c57;
+  
+    --fc-border: #36515a;
+    --fc-border-strong: #58727a;
+  
+    --fc-text: #f1f5f4;
+    --fc-text-secondary: #c8d6d4;
+    --fc-text-muted: #a8bdbd;
+  
+    --fc-primary: #e9c995;
+    --fc-primary-hover: #f9e7c7;
+    --fc-text-inverse: #173a45;
+  
+    --fc-success: #86efac;
+    --fc-success-bg: #123524;
+    --fc-success-border: #24633d;
+  
+    --fc-warning: #fcd34d;
+    --fc-warning-bg: #392c13;
+    --fc-warning-border: #785b24;
+  
+    --fc-danger: #fca5a5;
+    --fc-danger-bg: #3d1b20;
+    --fc-danger-border: #78383d;
+  
+    --fc-info: #93c5fd;
+    --fc-info-bg: #172d48;
+    --fc-info-border: #365985;
+  
+    --fc-neutral: #cbd5e1;
+    --fc-neutral-bg: #20323e;
+    --fc-neutral-border: #415563;
+  
+    --fc-focus-ring:
+      0 0 0 3px rgba(94, 234, 212, 0.3);
+  }
+  

@@ -1,0 +1,309 @@
+/**
+ * FloodCanTho UI 2.2
+ * Button and IconButton Styles
+ */
+
+ @import "./tokens.css";
+
+
+ /* ==================================================
+    01. BASE BUTTON
+    ================================================== */
+ 
+ .fc-button {
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+ 
+   gap: var(--fc-space-2);
+ 
+   max-width: 100%;
+ 
+   border: 1px solid transparent;
+   border-radius: var(--fc-radius-md);
+ 
+   font-family: var(--fc-font-sans);
+   font-size: var(--fc-font-sm);
+   font-weight: 600;
+   line-height: var(--fc-line-tight);
+ 
+   text-align: center;
+ 
+   cursor: pointer;
+ 
+   user-select: none;
+ 
+   transition:
+     background-color var(--fc-transition-fast),
+     border-color var(--fc-transition-fast),
+     color var(--fc-transition-fast),
+     box-shadow var(--fc-transition-fast),
+     opacity var(--fc-transition-fast);
+ }
+ 
+ .fc-button:focus-visible {
+   outline: 2px solid var(--fc-accent);
+   outline-offset: 3px;
+   box-shadow: var(--fc-focus-ring);
+ }
+ 
+ .fc-button:disabled {
+   opacity: 0.55;
+   cursor: not-allowed;
+ }
+ 
+ .fc-button--loading:disabled {
+   cursor: progress;
+ }
+ 
+ .fc-button--full {
+   width: 100%;
+ }
+ 
+ 
+ /* ==================================================
+    02. PRIMARY VARIANT
+    ================================================== */
+ 
+ .fc-button--primary {
+   background: var(--fc-primary);
+   color: var(--fc-text-inverse);
+   border-color: var(--fc-primary);
+ }
+ 
+ .fc-button--primary:hover:not(:disabled) {
+   background: var(--fc-primary-hover);
+   border-color: var(--fc-primary-hover);
+ }
+ 
+ 
+ /* ==================================================
+    03. SECONDARY VARIANT
+    ================================================== */
+ 
+ .fc-button--secondary {
+   background: var(--fc-surface-muted);
+   color: var(--fc-text);
+   border-color: var(--fc-border);
+ }
+ 
+ .fc-button--secondary:hover:not(:disabled) {
+   background: var(--fc-surface-hover);
+   border-color: var(--fc-border-strong);
+ }
+ 
+ 
+ /* ==================================================
+    04. OUTLINE VARIANT
+    ================================================== */
+ 
+ .fc-button--outline {
+   background: transparent;
+   color: var(--fc-text);
+   border-color: var(--fc-border-strong);
+ }
+ 
+ .fc-button--outline:hover:not(:disabled) {
+   background: var(--fc-surface-hover);
+   border-color: var(--fc-primary);
+ }
+ 
+ 
+ /* ==================================================
+    05. GHOST VARIANT
+    ================================================== */
+ 
+ .fc-button--ghost {
+   background: transparent;
+   color: var(--fc-text-secondary);
+   border-color: transparent;
+ }
+ 
+ .fc-button--ghost:hover:not(:disabled) {
+   background: var(--fc-surface-hover);
+   color: var(--fc-text);
+ }
+ 
+ 
+ /* ==================================================
+    06. SUCCESS VARIANT
+    ================================================== */
+ 
+ .fc-button--success {
+   background: #15803d;
+   color: #ffffff;
+   border-color: #15803d;
+ }
+ 
+ .fc-button--success:hover:not(:disabled) {
+   background: #166534;
+   border-color: #166534;
+ }
+ 
+ 
+ /* ==================================================
+    07. DANGER VARIANT
+    ================================================== */
+ 
+ .fc-button--danger {
+   background: #b91c1c;
+   color: #ffffff;
+   border-color: #b91c1c;
+ }
+ 
+ .fc-button--danger:hover:not(:disabled) {
+   background: #991b1b;
+   border-color: #991b1b;
+ }
+ 
+ 
+ /* ==================================================
+    08. BUTTON SIZES
+    ================================================== */
+ 
+ .fc-button--sm {
+   min-height: 32px;
+   padding: 6px 12px;
+   font-size: var(--fc-font-xs);
+ }
+ 
+ .fc-button--md {
+   min-height: var(--fc-control-height);
+   padding: 10px 16px;
+ }
+ 
+ .fc-button--lg {
+   min-height: 52px;
+   padding: 14px 22px;
+   font-size: var(--fc-font-base);
+ }
+ 
+ 
+ /* ==================================================
+    09. BUTTON CONTENT
+    ================================================== */
+ 
+ .fc-button__label {
+   min-width: 0;
+   overflow-wrap: anywhere;
+ }
+ 
+ .fc-button__icon {
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+ 
+   width: 18px;
+   height: 18px;
+ 
+   flex-shrink: 0;
+ }
+ 
+ .fc-button__icon > svg {
+   width: 100%;
+   height: 100%;
+ }
+ 
+ .fc-button--sm .fc-button__icon {
+   width: 14px;
+   height: 14px;
+ }
+ 
+ .fc-button--lg .fc-button__icon {
+   width: 20px;
+   height: 20px;
+ }
+ 
+ 
+ /* ==================================================
+    10. LOADING STATE
+    ================================================== */
+ 
+ .fc-button__spinner {
+   width: 18px;
+   height: 18px;
+ 
+   flex-shrink: 0;
+ 
+   animation: fc-button-spin 0.8s linear infinite;
+ }
+ 
+ @keyframes fc-button-spin {
+   to {
+     transform: rotate(360deg);
+   }
+ }
+ 
+ 
+ /* ==================================================
+    11. ICON BUTTON
+    ================================================== */
+ 
+ .fc-icon-button {
+   flex-shrink: 0;
+   padding: 0;
+ }
+ 
+ .fc-icon-button.fc-button--sm {
+   width: 32px;
+   height: 32px;
+ }
+ 
+ .fc-icon-button.fc-button--md {
+   width: var(--fc-control-height);
+   height: var(--fc-control-height);
+ }
+ 
+ .fc-icon-button.fc-button--lg {
+   width: 52px;
+   height: 52px;
+ }
+ 
+ 
+ /* ==================================================
+    12. DARK THEME
+    ================================================== */
+ 
+ .dark .fc-button--success {
+   background: #166534;
+   border-color: #166534;
+   color: #ffffff;
+ }
+ 
+ .dark .fc-button--success:hover:not(:disabled) {
+   background: #15803d;
+   border-color: #15803d;
+ }
+ 
+ .dark .fc-button--danger {
+   background: #991b1b;
+   border-color: #991b1b;
+   color: #ffffff;
+ }
+ 
+ .dark .fc-button--danger:hover:not(:disabled) {
+   background: #b91c1c;
+   border-color: #b91c1c;
+ }
+ 
+ .dark .fc-button:focus-visible {
+   outline-color: #5eead4;
+ }
+ 
+ 
+ /* ==================================================
+    13. REDUCED MOTION
+    ================================================== */
+ 
+ @media (prefers-reduced-motion: reduce) {
+ 
+   .fc-button {
+     transition: none;
+   }
+ 
+   .fc-button__spinner {
+     animation: none;
+   }
+ 
+ }
+ 

@@ -1,0 +1,355 @@
+/**
+ * FloodCanTho UI 2.2
+ * Shared Form Component Styles
+ */
+
+ @import "./tokens.css";
+
+
+ /* ==================================================
+    01. FIELD CONTAINER
+    ================================================== */
+ 
+ .fc-field {
+   display: flex;
+   flex-direction: column;
+ 
+   gap: var(--fc-space-2);
+ 
+   min-width: 0;
+ 
+   font-family: var(--fc-font-sans);
+ }
+ 
+ .fc-field--full {
+   width: 100%;
+ }
+ 
+ .fc-field__label {
+   color: var(--fc-text);
+ 
+   font-size: var(--fc-font-sm);
+   font-weight: 600;
+   line-height: var(--fc-line-normal);
+ }
+ 
+ .fc-field__required {
+   color: var(--fc-danger);
+ }
+ 
+ 
+ /* ==================================================
+    02. INPUT CONTAINER
+    ================================================== */
+ 
+ .fc-input-wrapper {
+   display: flex;
+   align-items: center;
+ 
+   width: 100%;
+   min-width: 0;
+ 
+   gap: var(--fc-space-2);
+ 
+   min-height: var(--fc-control-height);
+ 
+   padding: 0 12px;
+ 
+   background: var(--fc-surface);
+ 
+   border: 1px solid var(--fc-border);
+   border-radius: var(--fc-radius-md);
+ 
+   transition:
+     border-color var(--fc-transition-fast),
+     background-color var(--fc-transition-fast),
+     box-shadow var(--fc-transition-fast);
+ }
+ 
+ .fc-input-wrapper:hover {
+   border-color: var(--fc-border-strong);
+ }
+ 
+ .fc-input-wrapper:focus-within {
+   border-color: var(--fc-accent);
+   box-shadow: var(--fc-focus-ring);
+ }
+ 
+ 
+ /* ==================================================
+    03. INPUT ELEMENT
+    ================================================== */
+ 
+ .fc-input {
+   display: block;
+ 
+   flex: 1;
+ 
+   width: 100%;
+   min-width: 0;
+ 
+   min-height: 42px;
+ 
+   padding: 10px 0;
+ 
+   border: none;
+   outline: none;
+ 
+   background: transparent;
+ 
+   color: var(--fc-text);
+ 
+   font-family: inherit;
+   font-size: var(--fc-font-base);
+   line-height: var(--fc-line-normal);
+ }
+ 
+ .fc-input::placeholder {
+   color: var(--fc-text-muted);
+   opacity: 1;
+ }
+ 
+ .fc-input:focus {
+   outline: none;
+ }
+ 
+ 
+ /* ==================================================
+    04. INPUT ICONS
+    ================================================== */
+ 
+ .fc-input__icon {
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+ 
+   width: 18px;
+   height: 18px;
+ 
+   flex-shrink: 0;
+ 
+   color: var(--fc-text-muted);
+ 
+   pointer-events: none;
+ }
+ 
+ .fc-input__icon > svg {
+   width: 100%;
+   height: 100%;
+ }
+ 
+ .fc-input-wrapper:focus-within .fc-input__icon {
+   color: var(--fc-accent);
+ }
+ 
+ .fc-input__right {
+   display: flex;
+   align-items: center;
+ 
+   flex-shrink: 0;
+ }
+ 
+ 
+ /* ==================================================
+    05. TEXTAREA
+    ================================================== */
+ 
+ .fc-textarea {
+   display: block;
+ 
+   width: 100%;
+   min-width: 0;
+   min-height: 112px;
+ 
+   padding: 12px 14px;
+ 
+   border: 1px solid var(--fc-border);
+   border-radius: var(--fc-radius-md);
+ 
+   outline: none;
+ 
+   background: var(--fc-surface);
+ 
+   color: var(--fc-text);
+ 
+   font-family: inherit;
+   font-size: var(--fc-font-base);
+   line-height: var(--fc-line-relaxed);
+ 
+   transition:
+     border-color var(--fc-transition-fast),
+     box-shadow var(--fc-transition-fast),
+     background-color var(--fc-transition-fast);
+ }
+ 
+ .fc-textarea::placeholder {
+   color: var(--fc-text-muted);
+   opacity: 1;
+ }
+ 
+ .fc-textarea:hover {
+   border-color: var(--fc-border-strong);
+ }
+ 
+ .fc-textarea:focus {
+   border-color: var(--fc-accent);
+   box-shadow: var(--fc-focus-ring);
+ }
+ 
+ .fc-textarea--none {
+   resize: none;
+ }
+ 
+ .fc-textarea--vertical {
+   resize: vertical;
+ }
+ 
+ .fc-textarea--both {
+   resize: both;
+ }
+ 
+ 
+ /* ==================================================
+    06. ERROR STATES
+    ================================================== */
+ 
+ .fc-input-wrapper--error,
+ .fc-input-wrapper--error:hover,
+ .fc-input-wrapper--error:focus-within,
+ .fc-textarea--error,
+ .fc-textarea--error:hover,
+ .fc-textarea--error:focus {
+   border-color: var(--fc-danger);
+ }
+ 
+ .fc-input-wrapper--error:focus-within,
+ .fc-textarea--error:focus {
+   box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.12);
+ }
+ 
+ .fc-field__error {
+   display: flex;
+   align-items: flex-start;
+ 
+   gap: 6px;
+ 
+   margin: 0;
+ 
+   color: var(--fc-danger);
+ 
+   font-size: var(--fc-font-xs);
+   line-height: var(--fc-line-normal);
+ }
+ 
+ .fc-field__error > svg {
+   width: 14px;
+   height: 14px;
+ 
+   flex-shrink: 0;
+ 
+   margin-top: 2px;
+ }
+ 
+ .fc-field__error > span {
+   overflow-wrap: anywhere;
+ }
+ 
+ 
+ /* ==================================================
+    07. DISABLED AND READONLY
+    ================================================== */
+ 
+ .fc-input-wrapper--disabled,
+ .fc-textarea--disabled {
+   background: var(--fc-surface-muted);
+   color: var(--fc-text-muted);
+ 
+   opacity: 0.7;
+ 
+   cursor: not-allowed;
+ }
+ 
+ .fc-input:disabled,
+ .fc-textarea:disabled {
+   cursor: not-allowed;
+ }
+ 
+ .fc-input-wrapper--readonly,
+ .fc-textarea--readonly {
+   background: var(--fc-surface-muted);
+ }
+ 
+ 
+ /* ==================================================
+    08. FIELD HINT AND CHARACTER COUNT
+    ================================================== */
+ 
+ .fc-field__hint {
+   margin: 0;
+ 
+   color: var(--fc-text-muted);
+ 
+   font-size: var(--fc-font-xs);
+   line-height: var(--fc-line-normal);
+ 
+   overflow-wrap: anywhere;
+ }
+ 
+ .fc-field__footer {
+   display: flex;
+   align-items: flex-start;
+   justify-content: space-between;
+ 
+   gap: var(--fc-space-3);
+ }
+ 
+ .fc-field__count {
+   margin-left: auto;
+ 
+   color: var(--fc-text-muted);
+ 
+   font-size: var(--fc-font-xs);
+   font-variant-numeric: tabular-nums;
+ 
+   white-space: nowrap;
+ }
+ 
+ .fc-field__count--error {
+   color: var(--fc-danger);
+ }
+ 
+ 
+ /* ==================================================
+    09. DARK THEME
+    ================================================== */
+ 
+ .dark .fc-input-wrapper:focus-within,
+ .dark .fc-textarea:focus {
+   border-color: #5eead4;
+ }
+ 
+ .dark .fc-input-wrapper:focus-within .fc-input__icon {
+   color: #5eead4;
+ }
+ 
+ .dark .fc-input-wrapper--error:focus-within,
+ .dark .fc-textarea--error:focus {
+   border-color: var(--fc-danger);
+ 
+   box-shadow: 0 0 0 3px rgba(252, 165, 165, 0.16);
+ }
+ 
+ 
+ /* ==================================================
+    10. REDUCED MOTION
+    ================================================== */
+ 
+ @media (prefers-reduced-motion: reduce) {
+ 
+   .fc-input-wrapper,
+   .fc-textarea {
+     transition: none;
+   }
+ 
+ }
+ 

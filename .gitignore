@@ -28,3 +28,25 @@ models/*.pkl
 data/raw/
 data/processed/
 FloodCanTho-frontend.zip
+
+# Community runtime data
+data/community/
+/backups/
+/cache/
+/reports/
+/results_tiff/
+/archive/
+/CHAPTER4_EVIDENCE/
+/CHAPTER4_*.txt
+/chapter5_transfer.txt
+/FloodCanTho_*.ps1
+/*.zip
+*.bak
+*.bak_*
+*.backup_*
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+/+

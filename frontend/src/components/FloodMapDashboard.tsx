@@ -105,7 +105,7 @@ async function fetchJson<T>(
   url: string,
   signal?: AbortSignal,
 ): Promise<T> {
-  const response = await fetch(url, { signal });
+  const response = await fetch(url, { credentials: 'omit', signal });
   if (!response.ok) {
     let detail = '';
     try {
@@ -410,7 +410,7 @@ export const FloodMapDashboard: React.FC<
           }
           const response = await fetch(
             `${baseUrl}/api/route-flood-analysis`,
-            {
+            { credentials: 'omit',
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
@@ -522,7 +522,7 @@ export const FloodMapDashboard: React.FC<
     return (
       <div className="w-full space-y-4 py-4">
         {/* Dashboard ba cot */}
-        <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-[340px_minmax(0,1fr)]">
+        <div className="fc28-layout grid grid-cols-1 items-start gap-5 xl:grid-cols-[340px_minmax(0,1fr)]">
           {/* TIM DUONG A-B LUON HIEN THI */}
           <aside className="order-1 min-w-0">
 <section className="overflow-visible rounded-[24px] border border-[#d9e4e1] bg-white shadow-[0_10px_30px_rgba(19,58,69,0.06)] dark:border-slate-700 dark:bg-slate-900">
@@ -713,7 +713,7 @@ export const FloodMapDashboard: React.FC<
             </section>
             <FloodLeftCards showOverview={false} />
         {/* Luu y khoa hoc */}
-        <div className="overflow-hidden rounded-xl border border-amber-200 bg-amber-50/80 dark:border-amber-900 dark:bg-amber-950/20">
+        <div className="fc23-quiet-notice overflow-hidden rounded-xl border border-amber-200 bg-amber-50/80 dark:border-amber-900 dark:bg-amber-950/20">
           <button
             type="button"
             onClick={() =>
@@ -790,13 +790,13 @@ export const FloodMapDashboard: React.FC<
             </p>
           {/* VISIBLE_FEATURE_CARDS_V2: 3 cong cu luon hien thi */}
           <section className="mt-4 grid min-w-0 grid-cols-1 gap-4 md:grid-cols-3" aria-label="Các chức năng chính">
-            <div className="rounded-[22px] border border-[#d9e4e1] bg-white p-5 shadow-[0_8px_28px_rgba(19,58,69,0.05)]">
+            <div className="fc23-map-overview rounded-[22px] border border-[#d9e4e1] bg-white p-5 shadow-[0_8px_28px_rgba(19,58,69,0.05)]">
               <h2 className="mb-2 text-sm font-bold text-slate-900">Bản đồ tổng quan</h2>
               <MiniStudyMap />
               <p className="mt-2 text-[11px] text-slate-500">Phạm vi nghiên cứu Cần Thơ, kịch bản ngập mô phỏng.</p>
             </div>
                         {/* FEATURE_CARDS_ENHANCED_V3 */}
-            <div className="flex flex-col rounded-[22px] border border-[#d9e4e1] bg-white p-5 shadow-[0_8px_28px_rgba(19,58,69,0.05)]">
+            <div className="fc23-map-advanced flex flex-col rounded-[22px] border border-[#d9e4e1] bg-white p-5 shadow-[0_8px_28px_rgba(19,58,69,0.05)]">
               <div className="flex items-center gap-2">
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-50 text-lg">🧠</span>
                 <div>
@@ -841,7 +841,7 @@ export const FloodMapDashboard: React.FC<
               </button>
             </div>
 
-            <div className="flex flex-col rounded-[22px] border border-[#d9e4e1] bg-white p-5 shadow-[0_8px_28px_rgba(19,58,69,0.05)]">
+            <div className="fc23-map-guide flex flex-col rounded-[22px] border border-[#d9e4e1] bg-white p-5 shadow-[0_8px_28px_rgba(19,58,69,0.05)]">
               <div className="flex items-center gap-2">
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-lg">📖</span>
                 <div>

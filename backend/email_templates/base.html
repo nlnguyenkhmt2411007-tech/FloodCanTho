@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>${title}</title>
+</head>
+
+<body style="
+    margin:0;
+    padding:0;
+    background-color:#eaf1f3;
+    color:#16363d;
+    font-family:Arial,Helvetica,sans-serif;
+    -webkit-text-size-adjust:100%;
+">
+
+<table role="presentation" width="100%"
+       cellspacing="0" cellpadding="0" border="0"
+       style="background-color:#eaf1f3;">
+
+<tr>
+<td align="center" style="padding:28px 12px;">
+
+<table role="presentation" width="100%"
+       cellspacing="0" cellpadding="0" border="0"
+       style="
+           max-width:600px;
+           background-color:#ffffff;
+           border:1px solid #d8e5e6;
+           border-radius:14px;
+           overflow:hidden;
+       ">
+
+<!-- BRAND HEADER -->
+
+<tr>
+<td bgcolor="#12363d" style="padding:0;">
+
+    <img
+        src="${header_src}"
+        width="600"
+        alt="FloodCanTho - Hệ thống phân tích ngập đô thị"
+        style="
+            display:block;
+            width:100%;
+            max-width:600px;
+            height:auto;
+            border:0;
+        "
+    >
+
+</td>
+</tr>
+
+<!-- FUNCTION ICON AND TITLE -->
+
+<tr>
+<td align="center" style="padding:12px 24px 0;">
+
+    <img
+        src="${icon_src}"
+        width="82"
+        height="82"
+        alt=""
+        style="
+            display:block;
+            width:82px;
+            height:82px;
+            margin:0 auto;
+            border:0;
+        "
+    >
+
+    <h1 style="
+        margin:14px 0 16px;
+        font-size:28px;
+        line-height:1.35;
+        font-weight:700;
+        color:#005b60;
+    ">
+        ${title}
+    </h1>
+
+    <table role="presentation"
+           cellspacing="0" cellpadding="0"
+           border="0" align="center">
+        <tr>
+            <td width="48" height="3"
+                bgcolor="#69b3b3"
+                style="
+                    font-size:1px;
+                    line-height:3px;
+                    border-radius:2px;
+                ">
+                &nbsp;
+            </td>
+        </tr>
+    </table>
+
+</td>
+</tr>
+
+<!-- MAIN CONTENT -->
+
+<tr>
+<td style="padding:30px 30px 12px;">
+
+    <p style="
+        margin:0 0 14px;
+        font-size:16px;
+        line-height:1.6;
+        font-weight:700;
+        color:#12363d;
+    ">
+        Xin chào, ${full_name}!
+    </p>
+
+    <p style="
+        margin:0 0 28px;
+        font-size:15px;
+        line-height:1.8;
+        color:#34565d;
+    ">
+        ${message}
+    </p>
+
+    <!-- ACTION BUTTON -->
+
+    <table role="presentation"
+           cellspacing="0" cellpadding="0"
+           border="0" align="center">
+
+        <tr>
+            <td bgcolor="#006b70"
+                align="center"
+                style="border-radius:8px;">
+
+                <a href="${action_url}"
+                   style="
+                       display:inline-block;
+                       padding:16px 28px;
+                       border-radius:8px;
+                       border:1px solid #006b70;
+                       background-color:#006b70;
+                       color:#ffffff;
+                       font-size:15px;
+                       font-weight:700;
+                       text-decoration:none;
+                       line-height:1.5;
+                   ">
+                    ${action_label}
+                    &nbsp; &#8594;
+                </a>
+
+            </td>
+        </tr>
+
+    </table>
+
+    <!-- INFORMATION BOX -->
+
+    <table role="presentation"
+           width="100%" cellspacing="0"
+           cellpadding="0" border="0"
+           style="margin-top:28px;">
+
+        <tr>
+
+            <td bgcolor="#e5f3f1"
+                style="
+                    border-left:4px solid #087f83;
+                    border-radius:6px;
+                    padding:17px 18px;
+                    color:#005b60;
+                    font-size:13px;
+                    font-weight:600;
+                    line-height:1.7;
+                ">
+
+                ${information}
+
+            </td>
+
+        </tr>
+
+    </table>
+
+    <!-- SECURITY NOTICE -->
+
+    <p style="
+        margin:22px 0 26px;
+        font-size:12px;
+        line-height:1.8;
+        font-style:italic;
+        color:#65777e;
+    ">
+        ${security_notice}
+    </p>
+
+</td>
+</tr>
+
+<!-- FOOTER -->
+
+<tr>
+<td style="padding:0 30px 24px;">
+
+    <table role="presentation"
+           width="100%"
+           cellspacing="0" cellpadding="0"
+           border="0"
+           style="border-top:1px solid #dce5e7;">
+
+        <tr>
+            <td style="
+                padding:22px 0 8px;
+                vertical-align:top;
+            ">
+
+                <strong style="
+                    color:#005b60;
+                    font-size:18px;
+                ">
+                    FloodCanTho
+                </strong>
+
+                <p style="
+                    margin:6px 0 0;
+                    color:#65777e;
+                    font-size:11px;
+                    line-height:1.7;
+                ">
+                    Hệ thống phân tích ngập đô thị
+                    <br>
+                    Đồ án Khoa học Máy tính 1
+                </p>
+
+            </td>
+        </tr>
+
+        <tr>
+            <td style="
+                padding:8px 0 0;
+                color:#65777e;
+                font-size:11px;
+                line-height:1.8;
+            ">
+                &copy; ${year} FloodCanTho.
+                <br>
+                Email được gửi tự động từ hệ thống.
+                Vui lòng không trả lời email này.
+            </td>
+        </tr>
+
+    </table>
+
+</td>
+</tr>
+
+<!-- FOOTER WAVES -->
+
+<tr>
+<td style="padding:0;">
+
+    <img
+        src="${footer_src}"
+        width="600"
+        alt=""
+        style="
+            display:block;
+            width:100%;
+            max-width:600px;
+            height:auto;
+            border:0;
+        "
+    >
+
+</td>
+</tr>
+
+</table>
+
+</td>
+</tr>
+
+</table>
+
+</body>
+</html>

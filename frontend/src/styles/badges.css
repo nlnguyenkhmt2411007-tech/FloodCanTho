@@ -1,0 +1,172 @@
+/**
+ * FloodCanTho UI 2.2
+ * Badge Component Styles
+ */
+
+ @import "./tokens.css";
+
+
+ /* ==================================================
+    01. BASE BADGE
+    ================================================== */
+ 
+ .fc-badge {
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+ 
+   max-width: 100%;
+ 
+   gap: 5px;
+ 
+   border: 1px solid transparent;
+   border-radius: var(--fc-radius-full);
+ 
+   font-family: var(--fc-font-sans);
+   font-weight: 600;
+ 
+   line-height: var(--fc-line-tight);
+ 
+   vertical-align: middle;
+ }
+ 
+ .fc-badge__label {
+   min-width: 0;
+ 
+   overflow-wrap: anywhere;
+ }
+ 
+ 
+ /* ==================================================
+    02. BADGE SIZES
+    ================================================== */
+ 
+ .fc-badge--sm {
+   min-height: 22px;
+ 
+   padding: 3px 8px;
+ 
+   font-size: 0.6875rem;
+ }
+ 
+ .fc-badge--md {
+   min-height: 26px;
+ 
+   padding: 4px 10px;
+ 
+   font-size: var(--fc-font-xs);
+ }
+ 
+ 
+ /* ==================================================
+    03. SEMANTIC VARIANTS
+    ================================================== */
+ 
+ .fc-badge--primary {
+   color: var(--fc-text);
+   background: var(--fc-surface-muted);
+   border-color: var(--fc-border);
+ }
+ 
+ .fc-badge--neutral {
+   color: var(--fc-neutral);
+   background: var(--fc-neutral-bg);
+   border-color: var(--fc-neutral-border);
+ }
+ 
+ .fc-badge--success {
+   color: var(--fc-success);
+   background: var(--fc-success-bg);
+   border-color: var(--fc-success-border);
+ }
+ 
+ .fc-badge--warning {
+   color: var(--fc-warning);
+   background: var(--fc-warning-bg);
+   border-color: var(--fc-warning-border);
+ }
+ 
+ .fc-badge--danger {
+   color: var(--fc-danger);
+   background: var(--fc-danger-bg);
+   border-color: var(--fc-danger-border);
+ }
+ 
+ .fc-badge--info {
+   color: var(--fc-info);
+   background: var(--fc-info-bg);
+   border-color: var(--fc-info-border);
+ }
+ 
+ .fc-badge--gold {
+   color: #76551c;
+   background: #faf0db;
+   border-color: #e1c997;
+ }
+ 
+ 
+ /* ==================================================
+    04. ICON AND DOT
+    ================================================== */
+ 
+ .fc-badge__icon {
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+ 
+   flex-shrink: 0;
+ 
+   width: 14px;
+   height: 14px;
+ }
+ 
+ .fc-badge__icon > svg {
+   width: 100%;
+   height: 100%;
+ }
+ 
+ .fc-badge--sm .fc-badge__icon {
+   width: 12px;
+   height: 12px;
+ }
+ 
+ .fc-badge__dot {
+   display: inline-block;
+ 
+   flex-shrink: 0;
+ 
+   width: 7px;
+   height: 7px;
+ 
+   border-radius: 50%;
+ 
+   background: currentColor;
+ }
+ 
+ 
+ /* ==================================================
+    05. BADGE GROUP
+    ================================================== */
+ 
+ .fc-badge-group {
+   display: inline-flex;
+   align-items: center;
+ 
+   flex-wrap: wrap;
+ 
+   gap: var(--fc-space-1);
+ 
+   max-width: 100%;
+ }
+ 
+ 
+ /* ==================================================
+    06. DARK THEME
+    ================================================== */
+ 
+ .dark .fc-badge--gold {
+   color: #f9e7c7;
+   background: #3b3020;
+   border-color: #765c35;
+ }
+ 

@@ -1,3 +1,4 @@
+import { lazy as scienceLazy, Suspense as ScienceSuspense } from 'react';
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
@@ -6,28 +7,45 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import type { Coordinates, ReturnPeriod } from './types/flood';
 import { Header, ActiveTab } from './components/Header';
-import { FloodMapDashboard } from './components/FloodMapDashboard';
+
 import { HomeOverview } from './components/HomeOverview';
-import { MlAnalysisView } from './components/MlAnalysisView';
+
 import { AboutView } from './components/AboutView';
 import { ApiDocsView } from './components/ApiDocsView';
 import { BackendSettingsModal } from './components/BackendSettingsModal';
 import { checkBackendHealth } from './services/floodApi';
 import IntroScreen from './components/IntroScreen';
+import { CommunityView } from './components/CommunityView';
+import './components/EditorialUnify.css';
+import './components/EditorialV23.css';
+import './components/EditorialV24.css';
+import './components/EditorialV25.css';
+import './components/EditorialFinal.css';
+import './components/ScientificWorkspace.css';
+import { ScientificEvaluation } from './components/ScientificEvaluation';
 
 const MUSIC_URL = '/intro-song-nuoc-v3.wav';
 
+// Stage 5.3: deferred scientific views
+const FloodMapDashboard = scienceLazy(() => import('./components/FloodMapDashboard').then(module => ({ default: module.FloodMapDashboard })));
+const MlAnalysisView = scienceLazy(() => import('./components/MlAnalysisView').then(module => ({ default: module.MlAnalysisView })));
+function ScienceLoading() {
+  return <div role="status" aria-live="polite" style={{minHeight:240,display:'grid',placeItems:'center',color:'#17483B',fontFamily:'inherit',padding:24}}>Đang tải công cụ phân tích…</div>;
+}
+
 export default function App() {
-  const [activeTab, setActiveTab] = useState<ActiveTab>('overview');
+  const [activeTab, setActiveTab] = useState<ActiveTab>(() => new URLSearchParams(window.location.search).get('tab') === 'community' ? 'community' : 'overview');
   const [isBackendConnected, setIsBackendConnected] = useState<boolean>(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState<boolean>(false);
-  const [showIntro, setShowIntro] = useState(true);
+  const [showIntro, setShowIntro] = useState(() => { try { return sessionStorage.getItem('fce-intro-seen') !== '1'; } catch { return true; } });
   const [introStarted, setIntroStarted] = useState(false);
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [mlMapSelection, setMlMapSelection] = useState<{
     coordinates: Coordinates;
     period: ReturnPeriod;
   } | null>(null);
+
+  useEffect(() => { window.scrollTo({ top: 0, behavior: 'auto' }); }, [activeTab]);
 
   const musicRef = useRef<HTMLAudioElement | null>(null);
   const userTurnedOffRef = useRef(false);
@@ -135,6 +153,7 @@ export default function App() {
             playAttemptRef.current += 1;
             musicRef.current?.pause();
             setMusicPlaying(false);
+            try { sessionStorage.setItem('fce-intro-seen','1'); } catch { /* storage unavailable */ }
             setShowIntro(false);
           }}
           started={introStarted}
@@ -158,7 +177,7 @@ export default function App() {
           }}
           aria-label="Xem lại Intro"
           title="Xem lại Intro"
-          className="fixed bottom-6 left-5 z-[100] flex items-center gap-2 rounded-full border border-amber-300/40 bg-slate-900/90 px-4 py-3 text-sm font-semibold text-amber-100 shadow-xl backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400"
+          className="fce-float fce-float-left"
         >
           <span aria-hidden="true">↻</span>
           <span>Xem lại Intro</span>
@@ -172,13 +191,13 @@ export default function App() {
           aria-pressed={musicPlaying}
           aria-label={musicPlaying ? 'Tắt nhạc nền' : 'Bật nhạc nền'}
           title={musicPlaying ? 'Tắt nhạc nền' : 'Bật nhạc nền'}
-          className="fixed bottom-5 right-5 z-[9000] rounded-full border border-slate-300 bg-white/95 px-4 py-3 text-sm font-semibold text-slate-800 shadow-lg backdrop-blur-md transition hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-slate-600 dark:bg-slate-800/95 dark:text-white"
+          className="fce-float fce-float-right"
         >
           {musicPlaying ? '♪ Tắt nhạc' : '♫ Bật nhạc'}
         </button>
       )}
 
-      <div className="min-h-screen w-full min-w-0 overflow-x-clip bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col font-sans">
+      <div inert={showIntro} className="fce-app min-h-screen w-full min-w-0 overflow-x-clip bg-[#f8f7f2] dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col font-sans">
         <Header
           activeTab={activeTab}
           onSelectTab={setActiveTab}
@@ -186,22 +205,24 @@ export default function App() {
           onOpenSettings={() => setIsSettingsOpen(true)}
         />
 
-        <main className="flex-1 w-full min-w-0 max-w-[1760px] mx-auto px-2 sm:px-4 lg:px-6 py-4">
+        <main data-fc-page={activeTab} className={activeTab === "overview" ? "flex-1 w-full min-w-0 bg-[#f8f7f2]" : "fce-workspace flex-1 w-full min-w-0 max-w-[1760px] mx-auto px-2 sm:px-4 lg:px-6 py-4"}>
           {activeTab === 'overview' && <HomeOverview onNavigate={setActiveTab} />}
+
+          {activeTab === 'community' && <CommunityView />}
           {activeTab === 'map' && (
-            <FloodMapDashboard
+            <ScienceSuspense fallback={<ScienceLoading />}><FloodMapDashboard
               isBackendConnected={isBackendConnected}
               onOpenSettings={() => setIsSettingsOpen(true)}
               onConnectionChange={setIsBackendConnected}
               onAnalyzeWithMl={openMlFromMap}
-            />
+            /></ScienceSuspense>
           )}
-          {activeTab === 'ml' && <MlAnalysisView mapSelection={mlMapSelection} />}
+          {activeTab === 'ml' && <><nav className="fc28-jump" aria-label="Không gian phân tích"><a href="#fc28-point-analysis">Phân tích vị trí</a><a href="#fc28-evaluation">Đánh giá kiểm thử V2</a></nav><div id="fc28-point-analysis"><ScienceSuspense fallback={<ScienceLoading />}><MlAnalysisView mapSelection={mlMapSelection} /></ScienceSuspense></div><ScientificEvaluation /></>}
           {activeTab === 'about' && <AboutView />}
           {activeTab === 'api' && <ApiDocsView onOpenSettings={() => setIsSettingsOpen(true)} />}
         </main>
 
-        <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-6 mt-8 text-xs text-slate-500 dark:text-slate-400">
+        <footer className="fce-footer border-t py-6 mt-8 text-xs">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
             <div>
               <span className="font-semibold text-slate-700 dark:text-slate-300">FloodCanTho</span>{' '}
